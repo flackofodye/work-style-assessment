@@ -112,6 +112,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--spruce); outline
   color: var(--spruce); font-weight: 700; font-size: .95rem;
   padding-left: .75rem; border-left: 4px solid var(--signal); margin-bottom: 1.1rem;
 }
+#question-text:focus { outline: none; }
 #question-text {
   font-family: var(--head); font-weight: 600;
   font-size: clamp(1.3rem, 4.2vw, 1.6rem); line-height: 1.3;
