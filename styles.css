@@ -1,0 +1,188 @@
+:root {
+  --ink: #1E2A26;
+  --ink-2: #4A5A54;
+  --spruce: #23594A;
+  --spruce-dk: #1A4639;
+  --paper: #F7F8F5;
+  --white: #FFFFFF;
+  --mist: #E8EFEC;
+  --line: #D6DDD9;
+  --signal: #F2C230;
+  --head: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+}
+
+/* ---------- Top progress track (the one bold element) ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--spruce);
+  color: var(--white);
+  padding: .85rem 1.25rem .7rem;
+}
+.track { display: flex; gap: 6px; max-width: 640px; margin: 0 auto; }
+.seg { flex: 1; height: 10px; border-radius: 5px; background: rgba(255,255,255,.18); overflow: hidden; }
+.seg-fill { height: 100%; width: 0; background: var(--signal); transition: width .35s ease; }
+.meta {
+  max-width: 640px; margin: .55rem auto 0;
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-size: .9rem;
+}
+#part-name { font-weight: 700; }
+#time-left { opacity: .85; }
+
+/* ---------- Layout ---------- */
+#app { max-width: 640px; margin: 0 auto; padding: 2.25rem 1.25rem 4rem; }
+.screen { display: none; }
+.screen.active { display: block; }
+.center { text-align: center; padding-top: 3rem; }
+
+.hero {
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 7vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  color: var(--spruce);
+  margin-bottom: 1rem;
+}
+.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 34em; margin-bottom: 1.75rem; }
+.center .lede { margin-left: auto; margin-right: auto; }
+.fine { font-size: .9rem; color: var(--ink-2); margin-top: .9rem; }
+
+/* The four parts really are a sequence, so they are numbered. */
+.parts { list-style: none; counter-reset: part; margin: 0 0 2rem; border-top: 1px solid var(--line); }
+.parts li {
+  counter-increment: part;
+  display: grid; grid-template-columns: 2.25rem 1fr; column-gap: .5rem;
+  padding: .8rem 0; border-bottom: 1px solid var(--line);
+}
+.parts li::before {
+  content: counter(part);
+  grid-row: span 2;
+  font-family: var(--head); font-weight: 800; font-size: 1.35rem; color: var(--spruce);
+  line-height: 1.2;
+}
+.parts strong { font-weight: 700; }
+.parts span { color: var(--ink-2); font-size: .95rem; }
+
+.resume { background: var(--mist); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1.5rem; }
+.resume p { margin-bottom: .7rem; font-weight: 700; }
+
+/* ---------- Form ---------- */
+form label { display: block; font-weight: 700; font-size: .95rem; margin-bottom: 1rem; }
+form input, form select {
+  display: block; width: 100%; margin-top: .35rem;
+  font: inherit; font-weight: 400; font-size: 1.05rem;
+  padding: .8rem .9rem; min-height: 50px;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink);
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .9rem; }
+.hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+input:focus, select:focus, textarea:focus { border-color: var(--spruce); outline: none; box-shadow: 0 0 0 3px rgba(35,89,74,.18); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit; font-weight: 700; font-size: 1.05rem;
+  border: none; border-radius: 10px; cursor: pointer;
+  padding: .9rem 1.6rem; min-height: 50px;
+  transition: background .15s;
+}
+.btn-primary { background: var(--spruce); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--spruce-dk); }
+.btn-primary:disabled { opacity: .35; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--spruce); padding-left: .4rem; padding-right: .4rem; }
+.btn-ghost:disabled { opacity: .3; }
+.btn-wide { width: 100%; margin-top: .4rem; }
+
+/* ---------- Question screen ---------- */
+.cheer {
+  color: var(--spruce); font-weight: 700; font-size: .95rem;
+  padding-left: .75rem; border-left: 4px solid var(--signal); margin-bottom: 1.1rem;
+}
+#question-text {
+  font-family: var(--head); font-weight: 600;
+  font-size: clamp(1.3rem, 4.2vw, 1.6rem); line-height: 1.3;
+  margin-bottom: .45rem;
+}
+.hint { color: var(--ink-2); font-size: .95rem; margin-bottom: 1.2rem; min-height: 1em; }
+
+#answers-container { display: flex; flex-direction: column; gap: .6rem; }
+.answer-option {
+  display: grid; grid-template-columns: 1.9rem 1fr; align-items: start; gap: .5rem;
+  text-align: left; font: inherit; color: var(--ink); background: var(--white);
+  border: 1.5px solid var(--line); border-radius: 12px;
+  padding: .95rem 1rem; min-height: 56px; cursor: pointer;
+  transition: border-color .12s, background .12s;
+}
+.answer-option .key {
+  font-family: var(--head); font-weight: 600; font-size: .85rem;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--line); color: var(--ink-2);
+}
+.answer-option:hover { border-color: var(--spruce); }
+.answer-option.selected { border-color: var(--spruce); background: var(--mist); }
+.answer-option.selected .key { background: var(--spruce); border-color: var(--spruce); color: var(--white); }
+
+/* Pick-one pairs */
+.fc-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding-bottom: .75rem; margin-bottom: .1rem; border-bottom: 1px solid var(--line); }
+.fc-row:last-child { border-bottom: 0; }
+.fc-opt { grid-template-columns: 1fr; font-size: .97rem; min-height: 0; }
+
+/* True/false and familiarity rows */
+.tf-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.tf-text { flex: 1; }
+.tf-btns { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+.tf-btns button {
+  font: inherit; font-size: .92rem; padding: .55rem .9rem; min-height: 42px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); cursor: pointer;
+}
+.tf-btns button.selected { background: var(--spruce); color: var(--white); border-color: var(--spruce); }
+.fam-row .tf-btns button { font-size: .85rem; padding: .45rem .7rem; }
+
+textarea {
+  width: 100%; font: inherit; font-size: 1.05rem; line-height: 1.5;
+  padding: .9rem 1rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white); resize: vertical;
+}
+.num-input { width: 160px; font: inherit; font-size: 1.2rem; padding: .75rem .9rem; border: 1.5px solid var(--line); border-radius: 10px; }
+.bait-note { background: var(--white); border-left: 4px solid var(--signal); padding: .9rem 1rem; border-radius: 0 10px 10px 0; margin-bottom: 1rem; }
+
+.nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; }
+
+/* ---------- Done ---------- */
+.done-mark {
+  width: 72px; height: 72px; margin: 0 auto 1.4rem; border-radius: 50%;
+  background: var(--spruce); position: relative;
+}
+.done-mark::after {
+  content: ""; position: absolute; left: 26px; top: 18px; width: 16px; height: 30px;
+  border: solid var(--signal); border-width: 0 6px 6px 0; transform: rotate(45deg);
+}
+.spinner { width: 40px; height: 40px; margin: 0 auto 1rem; border-radius: 50%; border: 4px solid var(--mist); border-top-color: var(--spruce); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#send-error { margin-top: 1.25rem; }
+#send-error p { margin-bottom: 1rem; }
+
+@media (max-width: 560px) {
+  #app { padding: 1.5rem 1rem 3rem; }
+  .grid2 { grid-template-columns: 1fr; }
+  .fc-row { grid-template-columns: 1fr; }
+  .tf-row { flex-direction: column; align-items: flex-start; }
+  .tf-btns { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#23594A">
+  <title>Work Style Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <div class="meta">
+      <span id="part-name"></span>
+      <span id="time-left"></span>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <section id="intro-screen" class="screen active">
+      <h1 class="hero">How do you work?</h1>
+      <p class="lede">This is a short look at how you handle real situations on the job. It takes about 15 minutes. There are no trick questions and no wrong personalities.</p>
+
+      <ol class="parts">
+        <li><strong>Getting started</strong><span>A sentence or two about you</span></li>
+        <li><strong>How you work</strong><span>Tap the answer closest to what you would really do</span></li>
+        <li><strong>Quick checks</strong><span>A few true or false items</span></li>
+        <li><strong>In your words</strong><span>Short written answers</span></li>
+      </ol>
+
+      <div id="resume-box" class="resume" hidden>
+        <p>You have an assessment in progress on this device.</p>
+        <button id="resume-btn" type="button" class="btn btn-primary">Pick up where I left off</button>
+      </div>
+
+      <form id="intro-form" autocomplete="on">
+        <div class="grid2">
+          <label>Full name<input name="fullname" required maxlength="80" autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+        </div>
+        <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <div class="grid2">
+          <label>Company you applied to
+            <select name="company" required>
+              <option value="">Choose one</option>
+              <option>Bear Brothers Cleaning</option>
+              <option>TriHaz Solutions</option>
+              <option>Plastic Fusion Fabricators</option>
+              <option>The Trade Table</option>
+              <option>Sharps Disposal Containers</option>
+              <option>Homely Media</option>
+              <option>Fireplace Distributor</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Position<input name="role" required maxlength="80"></label>
+        </div>
+        <label>How many different employers have you worked for in the last five years?<input name="employers" type="number" inputmode="numeric" min="0" max="50" required></label>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-primary btn-wide">Start the assessment</button>
+        <p class="fine">Your progress saves on this device as you go. Your answers go only to the hiring team.</p>
+      </form>
+    </section>
+
+    <section id="test-screen" class="screen">
+      <p id="cheer" class="cheer" hidden></p>
+      <h2 id="question-text"></h2>
+      <p id="question-hint" class="hint"></p>
+      <div id="answers-container"></div>
+      <div class="nav-buttons">
+        <button id="prev-btn" class="btn btn-ghost" type="button" disabled>Back</button>
+        <button id="next-btn" class="btn btn-primary" type="button" disabled>Next</button>
+      </div>
+      <span id="q-current" hidden></span><span id="q-total" hidden></span><div id="progress-fill" hidden></div>
+    </section>
+
+    <section id="sending-screen" class="screen center">
+      <div class="spinner"></div>
+      <p>Sending your answers</p>
+      <div id="send-error" hidden>
+        <p>Your answers did not send. Check your connection, then try again.</p>
+        <button id="retry-btn" class="btn btn-primary" type="button">Try again</button>
+      </div>
+    </section>
+
+    <section id="done-screen" class="screen center">
+      <div class="done-mark" aria-hidden="true"></div>
+      <h1 class="hero">Thanks. You are done.</h1>
+      <p class="lede">Your answers are with the hiring team. They will reach out about next steps.</p>
+      <p class="fine">You can close this window.</p>
+    </section>
+
+  </main>
+  <script src="bundle.js?v=f6413fb544"></script>
+</body>
+</html>
