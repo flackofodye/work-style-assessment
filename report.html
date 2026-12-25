@@ -71,7 +71,7 @@ blockquote { margin: 0 0 1rem; } blockquote p { font-size: 1.1rem; } blockquote 
   if (o.u.length) m.appendChild(sec(o.o ? "How to use yourself" : o.t ? "How to use them" : "If you hire them", dl([["Start at", o.f[1]], ["Give " + (o.o ? "yourself" : "them"), o.u[0]], [o.o ? "Hand off" : "Keep off them", o.u[1]], ["Pair with", o.u[2]], ["Who manages them", o.f[2]]])));
   if (o.j.length) m.appendChild(sec("Best jobs for them", list("ol", o.j.map(function (x) { return [el("b", "", x[0]), " (" + x[1].toLowerCase() + "). " + x[2].charAt(0).toUpperCase() + x[2].slice(1) + "."]; }))));
   if (o.a.length) m.appendChild(sec("Ask " + (o.o ? "yourself" : "them") + " this", el("ol", "ask", o.a.map(function (x) { return el("li", "", [el("b", "", x[0]), el("p", "good", x[1]), el("p", "bad", x[2])]); }))));
-  if (o.q.length) m.appendChild(sec("In their words", o.q.map(function (x) { return el("blockquote", "", [el("p", "", "\u201C" + x[1] + "\u201D"), el("footer", "", x[0])]); })));
+  if (o.q.length) m.appendChild(sec(o.h || "In their words", o.q.map(function (x) { return el("blockquote", "", [el("p", "", "\u201C" + x[1] + "\u201D"), el("footer", "", x[0])]); })));
   if (o.y.length) m.appendChild(sec("Next steps", list("ol", o.y)));
   m.appendChild(el("p", "foot", o.d + ", " + o.m + " min. One input, not the decision. Every answer is in the email."));
   document.title = o.n + ": " + o.w;
