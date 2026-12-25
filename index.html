@@ -6,9 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#23594A">
   <title>Work Style Assessment</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,48 +22,72 @@
   <main id="app">
 
     <section id="intro-screen" class="screen active">
-      <h1 class="hero">How do you work?</h1>
-      <p class="lede">This is a short look at how you handle real situations on the job. It takes about 15 minutes. There are no trick questions and no wrong personalities.</p>
-
-      <ol class="parts">
-        <li><strong>Getting started</strong><span>A sentence or two about you</span></li>
-        <li><strong>How you work</strong><span>Tap the answer closest to what you would really do</span></li>
-        <li><strong>Quick checks</strong><span>A few true or false items</span></li>
-        <li><strong>In your words</strong><span>Short written answers</span></li>
-      </ol>
-
-      <div id="resume-box" class="resume" hidden>
-        <p>You have an assessment in progress on this device.</p>
-        <button id="resume-btn" type="button" class="btn btn-primary">Pick up where I left off</button>
+      <div class="intro-band">
+        <div class="intro-inner">
+          <h1 class="hero">How do you work?</h1>
+          <p class="lede">A short look at how you handle real situations on the job. About 15 minutes. No trick questions and no wrong personalities.</p>
+          <ol class="parts" aria-label="The four parts">
+            <li><span class="seg"><span class="seg-fill"></span></span><strong>Getting started</strong><span>A sentence or two about you</span></li>
+            <li><span class="seg"><span class="seg-fill"></span></span><strong>How you work</strong><span>Pick what you would really do</span></li>
+            <li><span class="seg"><span class="seg-fill"></span></span><strong>Quick checks</strong><span>A few true or false items</span></li>
+            <li><span class="seg"><span class="seg-fill"></span></span><strong>In your words</strong><span>Short written answers</span></li>
+          </ol>
+        </div>
       </div>
 
-      <form id="intro-form" autocomplete="on">
-        <div class="grid2">
-          <label>Full name<input name="fullname" required maxlength="80" autocomplete="name"></label>
-          <label>Phone<input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+      <div class="sheet">
+        <div id="resume-box" class="resume" hidden>
+          <p>You have an assessment in progress on this device.</p>
+          <button id="resume-btn" type="button" class="btn btn-primary">Pick up where I left off</button>
         </div>
-        <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-        <div class="grid2">
-          <label>Company you applied to
-            <select name="company" required>
-              <option value="">Choose one</option>
-              <option>Bear Brothers Cleaning</option>
-              <option>TriHaz Solutions</option>
-              <option>Plastic Fusion Fabricators</option>
-              <option>The Trade Table</option>
-              <option>Sharps Disposal Containers</option>
-              <option>Homely Media</option>
-              <option>Fireplace Distributor</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>Position<input name="role" required maxlength="80"></label>
-        </div>
-        <label>How many different employers have you worked for in the last five years?<input name="employers" type="number" inputmode="numeric" min="0" max="50" required></label>
-        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn btn-primary btn-wide">Start the assessment</button>
-        <p class="fine">Your progress saves on this device as you go. Your answers go only to the hiring team.</p>
-      </form>
+
+        <form id="intro-form" autocomplete="on">
+          <fieldset>
+            <legend>About you</legend>
+            <label>Full name<input name="fullname" required maxlength="80" autocomplete="name"></label>
+            <div class="grid2">
+              <label>Phone<input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+              <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+            </div>
+            <label>How many different employers have you worked for in the last five years?<input name="employers" type="number" inputmode="numeric" min="0" max="50" required></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>The job</legend>
+            <p id="applying-for" class="applying" hidden></p>
+            <label>Company you applied to
+              <select name="company" required>
+                <option value="">Choose one</option>
+                <option>Bear Brothers Cleaning</option>
+                <option>TriHaz Solutions</option>
+                <option>Plastic Fusion Fabricators</option>
+                <option>The Trade Table</option>
+                <option>Sharps Disposal Containers</option>
+                <option>Homely Media</option>
+                <option>Fireplace Distributor</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Type of position
+              <select name="pos" required>
+                <option value="">Choose the closest match</option>
+                <option value="field">Field or crew work (cleaning, driving, install, shop, warehouse)</option>
+                <option value="lead">Crew lead or supervisor</option>
+                <option value="manager">Manager (operations, office, or department)</option>
+                <option value="sales">Sales or business development</option>
+                <option value="office">Office, customer service, or scheduling</option>
+                <option value="specialist">Specialist or technical (estimating, drafting, IT, marketing, data)</option>
+                <option value="exec">Senior leadership (director, general manager)</option>
+              </select>
+            </label>
+            <label>Job title <span class="opt">if you know it</span><input name="role" maxlength="80"></label>
+          </fieldset>
+
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn-primary btn-wide">Start the assessment</button>
+          <p class="fine">Your progress saves on this device as you go. Your answers go only to the hiring team.</p>
+        </form>
+      </div>
     </section>
 
     <section id="test-screen" class="screen">
@@ -88,14 +111,21 @@
       </div>
     </section>
 
-    <section id="done-screen" class="screen center">
-      <div class="done-mark" aria-hidden="true"></div>
-      <h1 class="hero">Thanks. You are done.</h1>
-      <p class="lede">Your answers are with the hiring team. They will reach out about next steps.</p>
-      <p class="fine">You can close this window.</p>
+    <section id="done-screen" class="screen">
+      <div class="intro-band done-band">
+        <div class="intro-inner">
+          <div class="done-mark" aria-hidden="true"></div>
+          <h1 class="hero">Thanks. You are done.</h1>
+          <p class="lede">Your answers are with the hiring team. They will reach out about next steps.</p>
+          <ol class="parts parts-done" aria-hidden="true">
+            <li><span class="seg"><span class="seg-fill"></span></span></li><li><span class="seg"><span class="seg-fill"></span></span></li><li><span class="seg"><span class="seg-fill"></span></span></li><li><span class="seg"><span class="seg-fill"></span></span></li>
+          </ol>
+          <p class="fine">You can close this window.</p>
+        </div>
+      </div>
     </section>
 
   </main>
-  <script src="bundle.js?v=14b59206ce"></script>
+  <script src="bundle.js?v=dc39faaab7"></script>
 </body>
 </html>
