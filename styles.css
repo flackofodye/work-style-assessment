@@ -218,3 +218,4 @@ textarea {
 .parts-done, .parts-done li { grid-template-columns: repeat(4, 1fr) !important; }
 
 .work-row button:disabled { opacity: .4; cursor: default; }
+.answer-option.fault-opt { display: block; width: 100%; text-align: left; }
