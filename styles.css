@@ -155,7 +155,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--spruce); outline
   display: grid; place-items: center;
   border: 1.5px solid var(--line); color: var(--ink-2);
 }
-.answer-option:hover { border-color: var(--spruce); box-shadow: 0 2px 0 var(--line); }
+@media (hover: hover) { .answer-option:hover { border-color: var(--spruce); box-shadow: 0 2px 0 var(--line); } }
 .answer-option:active { transform: scale(.995); }
 .answer-option.selected { border-color: var(--spruce); background: var(--mist); box-shadow: inset 4px 0 0 var(--spruce); }
 .answer-option.selected .key { background: var(--spruce); border-color: var(--spruce); color: var(--white); }
@@ -170,7 +170,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--spruce); outline
 .fc-row.done .fc-head { color: var(--spruce-dk); }
 .fc-row.done .fc-head::after { content: ""; float: right; width: 6px; height: 12px; margin: .25rem .3rem 0 0; border: solid var(--spruce); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 .fc-opt { display: block; width: 100%; border: 0; border-radius: 0; font-size: 1rem; }
-.fc-opt:hover { box-shadow: none; background: var(--mist); }
+@media (hover: hover) { .fc-opt:hover { box-shadow: none; background: var(--mist); } }
 .fc-opt:active { transform: none; }
 .fc-opt:focus-visible { outline: 3px solid var(--signal); outline-offset: -3px; }
 .fc-opt.selected, .fc-opt.selected:hover { background: var(--spruce); color: var(--white); box-shadow: none; }
