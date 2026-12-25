@@ -72,7 +72,7 @@ body {
 .fine { font-size: .9rem; color: var(--ink-2); margin-top: .9rem; }
 .intro-band .fine { color: rgba(255,255,255,.7); }
 
-.parts { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0; }
+.parts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
 .parts li { display: flex; flex-direction: column; gap: .15rem; }
 .parts .seg { display: block; flex: none; margin-bottom: .55rem; }
 .parts strong { font-weight: 700; font-size: .95rem; line-height: 1.25; }
@@ -215,7 +215,7 @@ textarea {
   #test-screen, #sending-screen, .sheet, .intro-inner { padding-left: 1rem; padding-right: 1rem; }
   #test-screen { padding-top: 1.5rem; }
   .intro-band { padding: 2.25rem 0 1.75rem; }
-  .parts { grid-template-columns: repeat(2, 1fr); row-gap: 1rem; }
+  .parts { grid-template-columns: 1fr; row-gap: .9rem; }
   .grid2 { grid-template-columns: 1fr; }
   .tf-row { flex-direction: column; align-items: flex-start; }
   .tf-btns { justify-content: flex-start; }
@@ -224,7 +224,9 @@ textarea {
   * { transition: none !important; animation: none !important; }
 }
 .parts .seg-fill { display: block; }
-.parts-done, .parts-done li { grid-template-columns: repeat(4, 1fr) !important; }
+.parts-done, .parts-done li { grid-template-columns: repeat(3, 1fr) !important; }
 
 .work-row button:disabled { opacity: .4; cursor: default; }
 .answer-option.fault-opt { display: block; width: 100%; text-align: left; }
+
+.hint.nudge { background: #FFF6D9; border-left: 4px solid var(--signal); color: var(--ink); font-weight: 700; padding: .75rem 1rem; border-radius: 0 10px 10px 0; }

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Report</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --ink: #1E2A26; --ink-2: #4A5A54; --spruce: #23594A; --paper: #F7F8F5; --mist: #E8EFEC; --line: #D6DDD9; --band: #23594A; --on: #fff; --mark: #23594A; }
+.r { --band: #8E2A22; --mark: #8E2A22; } .y { --band: #F2C230; --on: #1E2A26; --mark: #9A6F00; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 1.0625rem/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+.w { max-width: 680px; margin: 0 auto; padding: 0 1.15rem; }
+header { background: var(--band); color: var(--on); padding: 1.6rem 0 1.75rem; }
+h1, h2, .word { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+.who { font-size: 1rem; margin-bottom: 1.1rem; } .who b { display: block; font-size: 1.2rem; }
+.word { font-size: clamp(2.4rem, 11vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: .6rem; }
+header p + p { margin-top: .4rem; }
+section { padding: 1.6rem 0; border-bottom: 1px solid var(--line); } section:last-of-type { border: 0; }
+h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: .8rem; }
+.sub { color: var(--ink-2); }
+.scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: .2rem 0 .4rem; }
+.scale i { height: 14px; background: var(--line); border-radius: 3px; } .scale i.on { background: var(--mark); }
+.ends { display: grid; grid-template-columns: 2fr 3fr 1fr; gap: 4px; font-size: .85rem; color: var(--ink-2); margin-bottom: .9rem; }
+.ends .at { color: var(--ink); font-weight: 700; }
+ul, ol { padding-left: 1.2rem; } li + li { margin-top: .45rem; }
+.row { display: grid; grid-template-columns: 4.6rem 1fr 2.8rem; gap: .6rem; align-items: center; margin-top: .4rem; font-size: .98rem; }
+.row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 12px; background: var(--mist); border-radius: 3px; overflow: hidden; } .bar i { display: block; height: 100%; background: #9DB4AB; } .row:first-of-type .bar i { background: var(--spruce); }
+.row.top { font-weight: 700; } .row.top .bar i { background: var(--spruce); }
+dl > div { padding: .6rem 0; border-top: 1px solid var(--line); } dl > div:first-child { border: 0; padding-top: 0; } dt { font-weight: 700; } dd { color: var(--ink); }
+.ask { list-style: none; padding: 0; } .ask li { padding: .9rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; } .ask li + li { margin-top: .7rem; }
+.ask b { display: block; margin-bottom: .4rem; } .ask p { font-size: .98rem; } .good::before { content: "Good: "; font-weight: 700; color: #23594A; } .bad::before { content: "Bad: "; font-weight: 700; color: #8E2A22; }
+blockquote { margin: 0 0 1rem; } blockquote p { font-size: 1.1rem; } blockquote footer { color: var(--ink-2); font-size: .92rem; }
+.note { margin-top: 1rem; padding: .8rem 1rem; background: #FFF6D9; border-radius: 10px; } .note ul { margin: 0; }
+.foot { color: var(--ink-2); font-size: .9rem; padding: 1.2rem 0 2.5rem; }
+@media print { header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div id="out"><div class="w" style="padding-top:3rem"><h1>Nothing to show</h1><p>Open this page from the link in the report email.</p></div></div>
+<script>
+(function () {
+  var o;
+  try {
+    var s = location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/"), t = atob(s), b = new Uint8Array(t.length);
+    for (var i = 0; i < t.length; i++) b[i] = t.charCodeAt(i);
+    o = JSON.parse(new TextDecoder().decode(b));
+  } catch (e) { return; }
+  if (!o || o.v !== 1) return;
+  // Everything is written as text, never as HTML.
+  function el(tag, cls, kids) { var n = document.createElement(tag); if (cls) n.className = cls; [].concat(kids === undefined ? [] : kids).forEach(function (k) { n.appendChild(typeof k === "object" ? k : document.createTextNode(k)); }); return n; }
+  function sec(title, kids) { return el("section", "", [el("h2", "", title)].concat(kids)); }
+  function list(tag, items) { return el(tag, "", items.map(function (x) { return el("li", "", x); })); }
+  function dl(rows) { return el("dl", "", rows.filter(function (r) { return r[1]; }).map(function (r) { return el("div", "", [el("dt", "", r[0]), el("dd", "", r[1])]); })); }
+  var root = el("div", /^[ryg]$/.test(o.k) ? o.k : "g");
+  root.appendChild(el("header", "", el("div", "w", [
+    el("p", "who", [el("b", "", o.n), o.s + (o.c ? ", " + o.c : "")]), el("div", "word", o.w), el("p", "", o.l), el("p", "", o.f[0])])));
+  var m = el("main", "w"); root.appendChild(m);
+  var pts = o.g[0], sc = el("div", "scale"); for (var j = 0; j < 6; j++) sc.appendChild(el("i", j <= pts ? "on" : ""));
+  m.appendChild(sec("Underminer check", [sc,
+    el("div", "ends", [el("span", pts < 2 ? "at" : "", "Clean"), el("span", pts >= 2 && pts < 5 ? "at" : "", "Hold"), el("span", pts >= 5 ? "at" : "", "Stop")]),
+    o.g[2].length ? list("ul", o.g[2]) : el("p", "", "Nothing tripped."),
+    o.x.length ? el("div", "note", list("ul", o.x)) : ""]));
+  var bars = o.b.map(function (x, i) { var f = el("i"); f.style.width = Math.max(0, Math.min(100, +x[1] || 0)) + "%"; return el("div", "row" + (i ? "" : " top"), [el("span", "", x[0]), el("div", "bar", f), el("span", "", x[1] + "%")]); });
+  m.appendChild(sec(o.p[1] + " first, " + o.p[2] + " second", [el("p", "", o.p[4])].concat(bars, [el("p", "sub", "Confidence: " + String(o.p[3]).toLowerCase())])));
+  if (o.u.length) m.appendChild(sec(o.o ? "How to use yourself" : o.t ? "How to use them" : "If you hire them", dl([["Start at", o.f[1]], ["Give " + (o.o ? "yourself" : "them"), o.u[0]], [o.o ? "Hand off" : "Keep off them", o.u[1]], ["Pair with", o.u[2]], ["Who manages them", o.f[2]]])));
+  if (o.j.length) m.appendChild(sec("Best jobs for them", list("ol", o.j.map(function (x) { return [el("b", "", x[0]), " (" + x[1].toLowerCase() + "). " + x[2].charAt(0).toUpperCase() + x[2].slice(1) + "."]; }))));
+  if (o.a.length) m.appendChild(sec("Ask " + (o.o ? "yourself" : "them") + " this", el("ol", "ask", o.a.map(function (x) { return el("li", "", [el("b", "", x[0]), el("p", "good", x[1]), el("p", "bad", x[2])]); }))));
+  if (o.q.length) m.appendChild(sec("In their words", o.q.map(function (x) { return el("blockquote", "", [el("p", "", "\u201C" + x[1] + "\u201D"), el("footer", "", x[0])]); })));
+  if (o.y.length) m.appendChild(sec("Next steps", list("ol", o.y)));
+  m.appendChild(el("p", "foot", o.d + ", " + o.m + " min. One input, not the decision. Every answer is in the email."));
+  document.title = o.n + ": " + o.w;
+  var out = document.getElementById("out"); out.textContent = ""; out.appendChild(root);
+})();
+</script>
+</body>
+</html>
