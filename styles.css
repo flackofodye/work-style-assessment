@@ -216,3 +216,5 @@ textarea {
 }
 .parts .seg-fill { display: block; }
 .parts-done, .parts-done li { grid-template-columns: repeat(4, 1fr) !important; }
+
+.work-row button:disabled { opacity: .4; cursor: default; }
