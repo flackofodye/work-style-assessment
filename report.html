@@ -63,7 +63,7 @@ blockquote { margin: 0 0 1rem; } blockquote p { font-size: 1.1rem; } blockquote 
   var m = el("main", "w"); root.appendChild(m);
   var pts = o.g[0], sc = el("div", "scale"); for (var j = 0; j < 6; j++) sc.appendChild(el("i", j <= pts ? "on" : ""));
   m.appendChild(sec("Underminer check", [sc,
-    el("div", "ends", [el("span", pts < 2 ? "at" : "", "Clean"), el("span", pts >= 2 && pts < 5 ? "at" : "", "Hold"), el("span", pts >= 5 ? "at" : "", "Stop")]),
+    el("div", "ends", [el("span", pts < 2 ? "at" : "", "Clean"), el("span", pts >= 2 && pts < 5 ? "at" : "", "Possible"), el("span", pts >= 5 ? "at" : "", "Strong")]),
     o.g[2].length ? list("ul", o.g[2]) : el("p", "", "Nothing tripped."),
     o.x.length ? el("div", "note", list("ul", o.x)) : ""]));
   var bars = o.b.map(function (x, i) { var f = el("i"); f.style.width = Math.max(0, Math.min(100, +x[1] || 0)) + "%"; return el("div", "row" + (i ? "" : " top"), [el("span", "", x[0]), el("div", "bar", f), el("span", "", x[1] + "%")]); });
