@@ -67,7 +67,7 @@ blockquote { margin: 0 0 1rem; } blockquote p { font-size: 1.1rem; } blockquote 
     o.g[2].length ? list("ul", o.g[2]) : el("p", "", "Nothing tripped."),
     o.x.length ? el("div", "note", list("ul", o.x)) : ""]));
   var bars = o.b.map(function (x, i) { var f = el("i"); f.style.width = Math.max(0, Math.min(100, +x[1] || 0)) + "%"; return el("div", "row" + (i ? "" : " top"), [el("span", "", x[0]), el("div", "bar", f), el("span", "", x[1] + "%")]); });
-  m.appendChild(sec(o.p[1] + " first, " + o.p[2] + " second", [el("p", "", o.p[4])].concat(bars, [el("p", "sub", "Confidence: " + String(o.p[3]).toLowerCase())])));
+  m.appendChild(sec(o.p[2] ? o.p[1] + " first, " + o.p[2] + " second" : "Rank: " + o.p[1], [el("p", "", o.p[4])].concat(bars, [el("p", "sub", o.p[2] ? "Confidence: " + String(o.p[3]).toLowerCase() : "How sure: " + o.p[3].charAt(0).toLowerCase() + o.p[3].slice(1) + ".")])));
   if (o.u.length) m.appendChild(sec(o.o ? "How to use yourself" : o.t ? "How to use them" : "If you hire them", dl([["Start at", o.f[1]], ["Give " + (o.o ? "yourself" : "them"), o.u[0]], [o.o ? "Hand off" : "Keep off them", o.u[1]], ["Pair with", o.u[2]], ["Who manages them", o.f[2]]])));
   if (o.j.length) m.appendChild(sec("Best jobs for them", list("ol", o.j.map(function (x) { return [el("b", "", x[0]), " (" + x[1].toLowerCase() + "). " + x[2].charAt(0).toUpperCase() + x[2].slice(1) + "."]; }))));
   if (o.a.length) m.appendChild(sec("Ask " + (o.o ? "yourself" : "them") + " this", el("ol", "ask", o.a.map(function (x) { return el("li", "", [el("b", "", x[0]), el("p", "good", x[1]), el("p", "bad", x[2])]); }))));
