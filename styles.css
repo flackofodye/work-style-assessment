@@ -230,3 +230,6 @@ textarea {
 .answer-option.fault-opt { display: block; width: 100%; text-align: left; }
 
 .hint.nudge { background: #FFF6D9; border-left: 4px solid var(--signal); color: var(--ink); font-weight: 700; padding: .75rem 1rem; border-radius: 0 10px 10px 0; }
+
+.own-words { margin: 0 0 32px; padding: 14px 16px; border-radius: 8px; background: #f2c230; color: #17261f; line-height: 1.45; max-width: 60ch; }
+.own-words[hidden] { display: none; }
